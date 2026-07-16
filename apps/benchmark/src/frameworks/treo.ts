@@ -22,7 +22,7 @@ export class TreoBenchmark implements FrameworkImpl {
       h('div.bench-rows', {
         each: this.rows,
         key: (r: RowData) => r.id,
-        item: (rSig) => h('div.bench-row',
+        item: (rSig: any) => h('div.bench-row',
           {
             classStatic: 'bench-row',
             class: { selected: () => rSig().selected },

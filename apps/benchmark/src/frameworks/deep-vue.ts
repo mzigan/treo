@@ -65,13 +65,13 @@ export class DeepVueBenchmark implements FrameworkImpl {
         this.cellsRef.value = buildGrid()
         break
       case 'treeUpdateOne': {
-        const arr = [...this.cellsRef.value]
+        const arr = [...this.cellsRef.value!]
         arr[0] = randomLabel()
         this.cellsRef.value = arr
         break
       }
       case 'treeUpdateRow': {
-        const arr = [...this.cellsRef.value]
+        const arr = [...this.cellsRef.value!]
         for (let c = 0; c < COLS; c++) {
           arr[c] = randomLabel()
         }
@@ -79,7 +79,7 @@ export class DeepVueBenchmark implements FrameworkImpl {
         break
       }
       case 'treeUpdateAll': {
-        const arr = [...this.cellsRef.value]
+        const arr = [...this.cellsRef.value!]
         for (let i = 0; i < arr.length; i++) {
           arr[i] = randomLabel()
         }

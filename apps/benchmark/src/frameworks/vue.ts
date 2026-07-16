@@ -26,7 +26,7 @@ export class VueBenchmark implements FrameworkImpl {
       render() {
         return vH('div', { class: 'bench-table' }, [
           vH('div', { class: 'bench-rows' }, [
-            rows.value.map((row: RowData) =>
+            rows.value?.map((row: RowData) =>
               vH('div', {
                 key: row.id,
                 class: ['bench-row', { selected: row.selected }],
@@ -58,25 +58,25 @@ export class VueBenchmark implements FrameworkImpl {
         this.rowsRef.value = buildRows(10000)
         break
       case 'append1000':
-        this.rowsRef.value = [...current, ...buildRows(1000)]
+        this.rowsRef.value = [...current!, ...buildRows(1000)]
         break
       case 'updateAll':
-        this.rowsRef.value = updateAllLabels([...current])
+        this.rowsRef.value = updateAllLabels([...current!])
         break
       case 'partialUpdate':
-        this.rowsRef.value = partialUpdate(current)
+        this.rowsRef.value = partialUpdate(current!)
         break
       case 'select': {
-        const id = targetRowId ?? current[0]?.id ?? 1
-        this.rowsRef.value = selectRow(current, id)
+        const id = targetRowId ?? current![0]?.id ?? 1
+        this.rowsRef.value = selectRow(current!, id)
         break
       }
       case 'swap':
-        this.rowsRef.value = swapRows(current)
+        this.rowsRef.value = swapRows(current!)
         break
       case 'remove': {
-        const id = targetRowId ?? current[0]?.id ?? 1
-        this.rowsRef.value = removeRow(current, id)
+        const id = targetRowId ?? current![0]?.id ?? 1
+        this.rowsRef.value = removeRow(current!, id)
         break
       }
       case 'clear':
@@ -98,6 +98,6 @@ export class VueBenchmark implements FrameworkImpl {
   }
 
   getRowCount(): number {
-    return this.rowsRef ? this.rowsRef.value.length : 0
+    return this.rowsRef ? this.rowsRef.value!.length : 0
   }
 }
