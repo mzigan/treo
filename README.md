@@ -4,7 +4,7 @@
 
 ## Features
 
-- ⚡ **Fast** — 4-7× faster than Elestra, competitive with SolidJS
+- ⚡ **Fast** — competitive with SolidJS
 - 📦 **Tiny** — ~8 KB core (gzip ~3 KB), 0 runtime dependencies
 - 🎯 **4 ways to build UI** — Pure DSL, `h()`, `html\`\``, and chainable Builder
 - 🔥 **Fine-grained reactivity** — signals, effects, computed (automatic dependency tracking)
@@ -55,7 +55,7 @@ h('div.card', h('h1', 'Title'))
 html`<div class="card"><h1>Title</h1></div>`
 ```
 
-### 4. Builder (chainable, Elestra-style)
+### 4. Builder (chainable)
 ```ts
 div().classStatic('card').children(
   h1().textStatic('Title'),

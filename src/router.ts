@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // router.ts — Client-side router for Treo
-// Based on Elestra router, adapted for TreoNode.
 //
 // Features: hash & history mode · nested routes · guards · redirects
 // ─────────────────────────────────────────────────────────────────────────────
@@ -46,7 +45,7 @@ export type RawLocation =
   | { path: string; query?: RouteQuery; hash?: string }
   | { name: string; params?: RouteParams; query?: RouteQuery; hash?: string }
 
-// ─── Path matching (from Elestra) ────────────────────────────────────────────
+// ─── Path matching ────────────────────────────────────────────
 
 interface MatchResult {
   params: RouteParams

@@ -16,7 +16,7 @@ export type { HAttrs } from './h'
 // Tagged template literal
 export { html, styledHtml } from './html'
 
-// Chainable Builder (Elestra-style)
+// Chainable Builder
 export { ElementBuilder, el, div, span, p, a, img, input, button, label, textarea, select, option, h1, h2, h3, h4, h5, h6, ul, ol, li, section, header, footer, main, nav, aside, article, form, fieldset, table, thead, tbody, tr, th, td } from './builder'
 
 // Component system

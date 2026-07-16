@@ -90,7 +90,7 @@ class ReactiveEffect {
             this._fn()
         } catch (err) {
             // Always log to never silently swallow the problem.
-            console.error('[Elestra] Error in reactive effect:', err)
+            console.error('[Treo] Error in reactive effect:', err)
 
             // Invoke the user-provided error handler if present.
             this._onError?.(err)

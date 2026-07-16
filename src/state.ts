@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // state.ts — StateStore: fine-grained reactive state with path bindings
 //
-// Built on top of elestra/reactivity (signal, effect, batch).
+// Built on top of reactivity (signal, effect, batch).
 // Each top-level key gets its own signal → fine-grained updates.
 // ─────────────────────────────────────────────────────────────────────────────
 

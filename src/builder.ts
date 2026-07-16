@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // builder.ts — Chainable Element Builder for Treo
 //
-// Elestra-style API that produces the same TreoNode as h()/DSL/html().
+// produces the same TreoNode as h()/DSL/html().
 // render() works identically with builder output.
 //
 //   el('section').classStatic('todoapp').children(

@@ -158,7 +158,6 @@ export function adopt(
 
 /**
  * Adopt a single existing DOM element for targeted reactive binding.
- * Returns a chainable API similar to Elestra's adopt().
  *
  * @example
  * adoptEl('#counter')
