@@ -1,18 +1,33 @@
 {
-  "name": "treo-monorepo",
+  "name": "treo",
   "version": "0.1.0",
-  "private": true,
+  "description": "Object DSL reactive UI framework. UI as serializable data.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
-    "dev": "pnpm --filter treo-poc dev",
-    "build": "pnpm -r --filter=./apps/* build",
+    "build": "tsup",
+    "dev": "tsup --watch",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint packages/*/src/**/*.ts"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "typescript": "^5.4.5",
-    "vitest": "^2.1.9",
+    "@types/node": "^26.1.1",
     "jsdom": "^25.0.1",
-    "@vitest/coverage-v8": "^2.1.9"
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^2.1.9"
   }
 }
