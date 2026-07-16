@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treo — Components Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a; color: #e2e8f0; padding: 24px;
+    }
+    h1 { color: #22d3ee; margin-bottom: 16px; }
+    h2 { color: #22d3ee; margin-top: 32px; margin-bottom: 12px; font-size: 20px; }
+    .demo { max-width: 600px; }
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 12px; }
+    .badge-row { margin-top: 12px; }
+    .toggle-row { display: flex; align-items: center; gap: 16px; }
+    .count-value { font-size: 24px; font-weight: bold; color: #22d3ee; min-width: 40px; text-align: center; }
+    .spinner-row { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .task-count { color: #94a3b8; font-size: 14px; margin-bottom: 12px; }
+    .task-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #334155; }
+    .task-done .task-text { text-decoration: line-through; opacity: 0.5; }
+    .task-text { flex: 1; }
+    .adopt-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; max-width: 600px; }
+    .adopt-desc { color: #94a3b8; font-size: 14px; margin-bottom: 12px; }
+    .adopt-counter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .adopt-btn-blue { background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+    .adopt-btn-gray { background: #475569; color: #e2e8f0; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+    .adopt-count-cyan { font-size: 24px; font-weight: bold; color: #22d3ee; min-width: 40px; text-align: center; }
+    .adopt-count-yellow { font-size: 24px; font-weight: bold; color: #fbbf24; min-width: 40px; text-align: center; }
+    .adopt-input { padding: 8px 12px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: 14px; width: 100%; margin-bottom: 12px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Treo — Components Demo</h1>
+  <div id="app"></div>
+
+  <h2>⑥ adopt() — Server-Rendered HTML (bulk)</h2>
+  <div id="adopt-demo" class="adopt-card">
+    <p class="adopt-desc">Scans data-* attributes, binds to StateStore. 1 call for entire subtree.</p>
+    <div class="adopt-counter-row">
+      <button data-action="decrement" class="adopt-btn-gray">−</button>
+      <span data-text="count" class="adopt-count-cyan">0</span>
+      <button data-action="increment" class="adopt-btn-blue">+</button>
+    </div>
+    <input data-model="name" type="text" placeholder="Enter name" class="adopt-input" />
+    <p data-show="name" style="font-size: 16px;">Hello, <span data-text="name"></span>!</p>
+  </div>
+
+  <h2>⑦ adoptEl() — Single Element (chainable)</h2>
+  <div class="adopt-card">
+    <p class="adopt-desc">Chainable API — .text().class().on() on one element at a time.</p>
+    <div class="adopt-counter-row">
+      <button id="el-dec" class="adopt-btn-gray">−</button>
+      <span id="el-count" class="adopt-count-yellow">0</span>
+      <button id="el-inc" class="adopt-btn-blue">+</button>
+    </div>
+    <p id="el-status" style="font-size: 14px; color: #94a3b8;"></p>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

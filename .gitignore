@@ -1,0 +1,7 @@
+node_modules
+dist
+*.tgz
+
+# npm lock files в pnpm-монорепо
+**/package-lock.json
+**/yarn.lock
