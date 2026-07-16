@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treo Benchmark — Treo vs SolidJS vs Vue</title>
+</head>
+<body>
+  <div id="app"></div>
+  <!-- Hidden containers where each framework renders its benchmark rows -->
+  <div id="bench-arena" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+    <div id="arena-treo"></div>
+    <div id="arena-treo-static"></div>
+    <div id="arena-solid"></div>
+    <div id="arena-vue"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
