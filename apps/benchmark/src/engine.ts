@@ -65,25 +65,24 @@ async function benchOne(
 
   if (config.gcBetween) maybeGc()
 
-  // For select/remove/swap we need rows to exist first
-  const needsPreload = ['select', 'remove', 'swap', 'updateAll', 'partialUpdate']
-  const preloadCount = needsPreload.includes(action) ? 1000 : 0
+  // Row-based actions that need pre-existing data
+  const rowNeedsPreload = ['select', 'remove', 'swap', 'updateAll', 'partialUpdate']
+  const treeUpdateActions = ['treeUpdateOne', 'treeUpdateRow', 'treeUpdateAll']
 
   for (let i = 0; i < config.iterations; i++) {
-    if (preloadCount > 0) {
+    if (rowNeedsPreload.includes(action)) {
       fw.run('create1000')
+      await waitForPaint()
+    } else if (treeUpdateActions.includes(action)) {
+      fw.run('treeBuild')
       await waitForPaint()
     }
 
-    const targetId = (action === 'select' || action === 'remove')
-      ? undefined  // will use first row internally
-      : undefined
-
-    const t = await timeAction(fw, action, targetId)
+    const t = await timeAction(fw, action)
     times.push(t)
 
-    // Clean up between iterations for create/append
-    if (action.startsWith('create') || action === 'append1000') {
+    // Clean up between iterations for create/append/treeBuild
+    if (action.startsWith('create') || action === 'append1000' || action === 'treeBuild') {
       fw.run('clear')
       await waitForPaint()
     }

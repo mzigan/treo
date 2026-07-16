@@ -89,6 +89,10 @@ export type BenchAction =
   | 'swap'
   | 'remove'
   | 'clear'
+  | 'treeBuild'
+  | 'treeUpdateOne'
+  | 'treeUpdateRow'
+  | 'treeUpdateAll'
 
 export const ACTION_DEFS: { action: BenchAction; label: string }[] = [
   { action: 'create1000', label: 'Create 1,000 rows' },
@@ -101,6 +105,10 @@ export const ACTION_DEFS: { action: BenchAction; label: string }[] = [
   { action: 'swap', label: 'Swap rows' },
   { action: 'remove', label: 'Remove row' },
   { action: 'clear', label: 'Clear' },
+  { action: 'treeBuild', label: 'Tree: Build 10,000-cell grid' },
+  { action: 'treeUpdateOne', label: 'Tree: Update 1 cell' },
+  { action: 'treeUpdateRow', label: 'Tree: Update 1 row (100 cells)' },
+  { action: 'treeUpdateAll', label: 'Tree: Update all cells' },
 ]
 
 export function actionCount(a: BenchAction): number {
